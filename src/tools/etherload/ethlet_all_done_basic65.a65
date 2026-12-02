@@ -123,6 +123,14 @@ entry:
 	sta $d641
 	clv
 
+	; End the hypervisor's Ethernet remote session (DOS trap $78): a new
+	; program starts, so the next trigger should freeze it rather than leave
+	; the one frozen before (mega65-core#989). Hypervisors without the trap
+	; answer with an error, which is ignored.
+	lda #$78
+	sta $d640
+	clv
+
 	; close all hyppo file descriptors
 	lda #$22
 	sta $d640
